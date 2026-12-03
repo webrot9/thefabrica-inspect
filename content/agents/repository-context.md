@@ -1,17 +1,17 @@
 ---
 title: "What a coding agent is handed"
 description: "One canonical instruction file, and the two pointers that reach it."
-fabrica_documentation_source: "1ee1bc9cb6619c19f57766731e7884b37f515dc9"
-fabrica_product_version: "thefabrica-v0.1.2"
+fabrica_documentation_source: "0e9cd5113258a57837dd7b6ac323e5fa6f71c586"
+fabrica_product_version: "thefabrica-v0.1.3"
 ---
 
 <!-- GENERATED FILE — DO NOT EDIT.
-     Extracted from The Fabrica v0.1.2.
+     Extracted from The Fabrica v0.1.3.
      Edits belong in the product documentation, not here. -->
 
 # What a coding agent is handed
 
-> Applies to **The Fabrica v0.1.2**. Documentation source: `1ee1bc9cb661`, including post-release documentation corrections.
+> Applies to **The Fabrica v0.1.3**.
 
 ## What this repo is
 
@@ -24,6 +24,25 @@ Stack: FastAPI + async SQLAlchemy 2.0 + Postgres + Celery + Redis
 (backend); Next.js 16 + React 19 + Tailwind + next-intl (frontend);
 Clerk (auth), Paddle (payments, Merchant of Record), Resend (email),
 Anthropic/OpenAI (LLM).
+
+## Task skills
+
+Five tasks that an agent most often gets plausibly wrong have a skill:
+a short `SKILL.md` that loads when the task matches its description and
+routes to the recipe that governs it, with the rules an obvious
+implementation breaks and what "done" means for that task.
+
+- `fabrica-add-resource` — a new user-owned table and its API
+- `fabrica-metered-job` — anything that spends, refunds or grants credits
+- `fabrica-billing-change` — plans, prices, checkout, Paddle webhooks
+- `fabrica-personal-data` — schema or services that touch personal data
+- `fabrica-upstream-update` — taking a new Fabrica release
+
+They live in `.agents/skills/` (Codex, Cursor and other Agent Skills
+readers) with an identical copy in `.claude/skills/` for Claude Code.
+Edit the `.agents/` one and copy it across; a test fails if they differ.
+Factory skills are prefixed `fabrica-`: name your own anything else and
+an upstream release has no file of its own at that path.
 
 ## Verification (run before declaring any change done)
 
@@ -174,8 +193,8 @@ non-obvious decision gets a short comment explaining *why*, not *what*.
 
 ---
 
-**Provenance.** Documentation source: `1ee1bc9cb6619c19f57766731e7884b37f515dc9` (`main`).
+**Provenance.** Documentation source: `0e9cd5113258a57837dd7b6ac323e5fa6f71c586`.
 
 Extracted from `CLAUDE.md`.
 
-That commit is later than the release these pages describe: it carries documentation corrections made after `thefabrica-v0.1.2` went out. Nothing that changes how the product behaves landed between the two, which is what makes naming that version honest.
+That commit is the release `thefabrica-v0.1.3` itself.

@@ -1,17 +1,17 @@
 ---
 title: "Credits are a ledger, not a counter"
 description: "Why metering is append-only, and the two mechanisms that keep it safe."
-fabrica_documentation_source: "1ee1bc9cb6619c19f57766731e7884b37f515dc9"
-fabrica_product_version: "thefabrica-v0.1.2"
+fabrica_documentation_source: "0e9cd5113258a57837dd7b6ac323e5fa6f71c586"
+fabrica_product_version: "thefabrica-v0.1.3"
 ---
 
 <!-- GENERATED FILE — DO NOT EDIT.
-     Extracted from The Fabrica v0.1.2.
+     Extracted from The Fabrica v0.1.3.
      Edits belong in the product documentation, not here. -->
 
 # Credits are a ledger, not a counter
 
-> Applies to **The Fabrica v0.1.2**. Documentation source: `1ee1bc9cb661`, including post-release documentation corrections.
+> Applies to **The Fabrica v0.1.3**.
 
 ## The competitor pattern
 
@@ -80,6 +80,15 @@ do not contend. Without it, two deducts with different `job_id`s each take
 their READ COMMITTED snapshot before either commits, both see enough
 balance, and the account goes negative.
 
+The lock protects only the writers that take it, so every movement that is
+*sized from* the balance takes it too: `expire_credits` (which burns
+`min(amount, balance)`), `reset_credits_to_allowance`, `record_task_started`
+and the reconciler. A caller that computes an amount from the balance and
+then hands it to the ledger — "burn the excess over the free allowance" —
+reads it with `get_balance(..., for_update=True)`, so a spend cannot land
+between the computation and the write. Grants and refunds only add credits
+and need neither.
+
 The idempotency key has a sharp edge, and it is a design consequence rather
 than a bug: reusing a `job_id` for a genuinely new chargeable attempt
 returns the original movement and charges nothing. Mint a fresh `job_id`
@@ -111,11 +120,12 @@ One alternative approach uses the same append-only ledger with a `users.credits_
 - Idempotency key: `uq_credit_transactions_job_kind` in `backend/src/models/credit_transaction.py`
 - Reconciler: `backend/src/workers/credit_reconciler.py`
 - Race-condition test: `test_concurrent_deducts_do_not_double_spend` in `backend/tests/test_credit_ledger.py` — two spends, **different** `job_id`s, so the unique constraint cannot help and only the row lock can
+- Expiry against an in-flight spend: `test_expire_waits_for_a_concurrent_deduct` and `test_balance_read_for_update_waits_for_a_concurrent_deduct` in the same file — without the lock the account settles at −7
 
 ---
 
-**Provenance.** Documentation source: `1ee1bc9cb6619c19f57766731e7884b37f515dc9` (`main`).
+**Provenance.** Documentation source: `0e9cd5113258a57837dd7b6ac323e5fa6f71c586`.
 
 Extracted from `docs/recipes/why-credit-ledger.md`.
 
-That commit is later than the release these pages describe: it carries documentation corrections made after `thefabrica-v0.1.2` went out. Nothing that changes how the product behaves landed between the two, which is what makes naming that version honest.
+That commit is the release `thefabrica-v0.1.3` itself.

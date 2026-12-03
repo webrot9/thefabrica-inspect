@@ -1,17 +1,17 @@
 ---
 title: "Server components by default"
 description: "Where the client boundary falls, and what that costs."
-fabrica_documentation_source: "1ee1bc9cb6619c19f57766731e7884b37f515dc9"
-fabrica_product_version: "thefabrica-v0.1.2"
+fabrica_documentation_source: "0e9cd5113258a57837dd7b6ac323e5fa6f71c586"
+fabrica_product_version: "thefabrica-v0.1.3"
 ---
 
 <!-- GENERATED FILE — DO NOT EDIT.
-     Extracted from The Fabrica v0.1.2.
+     Extracted from The Fabrica v0.1.3.
      Edits belong in the product documentation, not here. -->
 
 # Server components by default
 
-> Applies to **The Fabrica v0.1.2**. Documentation source: `1ee1bc9cb661`, including post-release documentation corrections.
+> Applies to **The Fabrica v0.1.3**.
 
 The factory's frontend defaults to React Server Components (RSC).
 `"use client"` is opt-in, file-by-file, only where it's load-bearing
@@ -156,8 +156,8 @@ RSC has rough edges:
 
 ---
 
-**Provenance.** Documentation source: `1ee1bc9cb6619c19f57766731e7884b37f515dc9` (`main`).
+**Provenance.** Documentation source: `0e9cd5113258a57837dd7b6ac323e5fa6f71c586`.
 
 Extracted from `docs/recipes/why-server-components.md`.
 
-That commit is later than the release these pages describe: it carries documentation corrections made after `thefabrica-v0.1.2` went out. Nothing that changes how the product behaves landed between the two, which is what makes naming that version honest.
+That commit is the release `thefabrica-v0.1.3` itself.

@@ -1,17 +1,17 @@
 ---
 title: "AGENTS.md, in full"
 description: "The Codex entry point, reproduced whole."
-fabrica_documentation_source: "1ee1bc9cb6619c19f57766731e7884b37f515dc9"
-fabrica_product_version: "thefabrica-v0.1.2"
+fabrica_documentation_source: "0e9cd5113258a57837dd7b6ac323e5fa6f71c586"
+fabrica_product_version: "thefabrica-v0.1.3"
 ---
 
 <!-- GENERATED FILE — DO NOT EDIT.
-     Extracted from The Fabrica v0.1.2.
+     Extracted from The Fabrica v0.1.3.
      Edits belong in the product documentation, not here. -->
 
 # AGENTS.md, in full
 
-> Applies to **The Fabrica v0.1.2**. Documentation source: `1ee1bc9cb661`, including post-release documentation corrections.
+> Applies to **The Fabrica v0.1.3**.
 
 **Read [`CLAUDE.md`](../agents/repository-context) now and follow it.** It is this
 repository's agent instruction file and it applies to you: treat its
@@ -33,10 +33,13 @@ idempotency — the `_domain/` extension convention that decides which
 of your files an upstream release leaves alone, and the GDPR
 compliance obligations.
 
+Task skills for the five riskiest tasks live in `.agents/skills/`;
+`CLAUDE.md` lists them.
+
 ---
 
-**Provenance.** Documentation source: `1ee1bc9cb6619c19f57766731e7884b37f515dc9` (`main`).
+**Provenance.** Documentation source: `0e9cd5113258a57837dd7b6ac323e5fa6f71c586`.
 
 Extracted from `AGENTS.md`.
 
-That commit is later than the release these pages describe: it carries documentation corrections made after `thefabrica-v0.1.2` went out. Nothing that changes how the product behaves landed between the two, which is what makes naming that version honest.
+That commit is the release `thefabrica-v0.1.3` itself.

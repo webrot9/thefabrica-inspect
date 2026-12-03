@@ -1,17 +1,17 @@
 ---
 title: "Account lifecycle and erasure"
 description: "Soft delete with a grace window, and erasure as a real code path."
-fabrica_documentation_source: "1ee1bc9cb6619c19f57766731e7884b37f515dc9"
-fabrica_product_version: "thefabrica-v0.1.2"
+fabrica_documentation_source: "0e9cd5113258a57837dd7b6ac323e5fa6f71c586"
+fabrica_product_version: "thefabrica-v0.1.3"
 ---
 
 <!-- GENERATED FILE — DO NOT EDIT.
-     Extracted from The Fabrica v0.1.2.
+     Extracted from The Fabrica v0.1.3.
      Edits belong in the product documentation, not here. -->
 
 # Account lifecycle and erasure
 
-> Applies to **The Fabrica v0.1.2**. Documentation source: `1ee1bc9cb661`, including post-release documentation corrections.
+> Applies to **The Fabrica v0.1.3**.
 
 `DELETE /api/v1/account/me` doesn't actually delete the row. It sets
 `User.deleted_at = now()` and a daily Celery beat task runs the
@@ -97,8 +97,8 @@ cascades take, which on a fat account can be seconds).
 
 ---
 
-**Provenance.** Documentation source: `1ee1bc9cb6619c19f57766731e7884b37f515dc9` (`main`).
+**Provenance.** Documentation source: `0e9cd5113258a57837dd7b6ac323e5fa6f71c586`.
 
 Extracted from `docs/recipes/soft-delete-vs-hard-delete.md`.
 
-That commit is later than the release these pages describe: it carries documentation corrections made after `thefabrica-v0.1.2` went out. Nothing that changes how the product behaves landed between the two, which is what makes naming that version honest.
+That commit is the release `thefabrica-v0.1.3` itself.

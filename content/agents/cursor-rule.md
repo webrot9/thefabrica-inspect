@@ -1,17 +1,17 @@
 ---
 title: "The Cursor rule"
 description: "The Cursor entry point, below its frontmatter."
-fabrica_documentation_source: "1ee1bc9cb6619c19f57766731e7884b37f515dc9"
-fabrica_product_version: "thefabrica-v0.1.2"
+fabrica_documentation_source: "0e9cd5113258a57837dd7b6ac323e5fa6f71c586"
+fabrica_product_version: "thefabrica-v0.1.3"
 ---
 
 <!-- GENERATED FILE — DO NOT EDIT.
-     Extracted from The Fabrica v0.1.2.
+     Extracted from The Fabrica v0.1.3.
      Edits belong in the product documentation, not here. -->
 
 # The Cursor rule
 
-> Applies to **The Fabrica v0.1.2**. Documentation source: `1ee1bc9cb661`, including post-release documentation corrections.
+> Applies to **The Fabrica v0.1.3**.
 
 **Read [`CLAUDE.md`](../agents/repository-context) at the repo root and follow
 it.** It is this repository's agent instruction file and it applies to
@@ -36,6 +36,9 @@ Two rules worth having in context before you read it:
 - **Your product code goes in a `_domain/` directory.** Factory code
   lives one level up and is what you will resolve by hand on every
   upstream merge. `CLAUDE.md` lists every reserved path.
+- **Task skills load on their own.** `.agents/skills/fabrica-*` cover
+  adding a resource, charging credits, billing, personal data and
+  upstream updates; read the matching one before starting that task.
 - **Reads go through the repository layer.** Each user-owned resource
   declares `get_for_user` / `list_for_user` on its own repository under
   `backend/src/services/repositories_async/`, so that resource's
@@ -45,8 +48,8 @@ Two rules worth having in context before you read it:
 
 ---
 
-**Provenance.** Documentation source: `1ee1bc9cb6619c19f57766731e7884b37f515dc9` (`main`).
+**Provenance.** Documentation source: `0e9cd5113258a57837dd7b6ac323e5fa6f71c586`.
 
 Extracted from `.cursor/rules/fabrica.mdc`.
 
-That commit is later than the release these pages describe: it carries documentation corrections made after `thefabrica-v0.1.2` went out. Nothing that changes how the product behaves landed between the two, which is what makes naming that version honest.
+That commit is the release `thefabrica-v0.1.3` itself.
