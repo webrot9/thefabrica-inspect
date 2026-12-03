@@ -17,11 +17,25 @@ export const metadata = {
     "receipts.",
 };
 
+// Every link to the storefront is tagged, so Plausible there can tell a
+// reader who came from the docs from one who came from search. The docs
+// are where a developer decides; the navbar link is where they act on it.
+const STORE = "https://www.thefabrica.dev";
+const tagged = (path, medium) =>
+  `${STORE}${path}?utm_source=docs&utm_medium=${medium}&utm_campaign=docs`;
+
 const navbar = (
   <Navbar
     logo={<b>The Fabrica</b>}
     projectLink="https://github.com/webrot9/thefabrica-inspect"
-  />
+  >
+    <a
+      href={tagged("/pricing", "navbar")}
+      style={{ fontSize: "0.875rem", fontWeight: 500, whiteSpace: "nowrap" }}
+    >
+      Get The Fabrica →
+    </a>
+  </Navbar>
 );
 
 const footer = (
@@ -29,7 +43,7 @@ const footer = (
     <span>
       Every page under a section heading is generated from the product
       documentation and names the version it describes.{" "}
-      <a href="https://www.thefabrica.dev/">thefabrica.dev</a>
+      <a href={tagged("/", "footer")}>thefabrica.dev</a>
     </span>
   </Footer>
 );
