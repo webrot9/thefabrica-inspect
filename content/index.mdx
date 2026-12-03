@@ -30,16 +30,17 @@ regenerates is a claim nobody rechecks.
 Each page also names the product version it describes:
 
 ```markdown
-> Applies to **The Fabrica v0.1.2**. Documentation source: `1ee1bc9cb661`,
-> including post-release documentation corrections.
+> Applies to **The Fabrica v0.1.3**.
 ```
 
 Product version and documentation source are separate questions, and the
-pages answer both. Documentation gets corrected after a release, so the text
-here is newer than the release it describes — and the release it names is
-only named when nothing in between changed how the product behaves. The
-commit is there so a claim on this site can be tied to a specific state of
-the product later.
+pages answer both. Documentation gets corrected after a release; when a page
+carries such a correction, it names the commit it came from as well
+(`Documentation source: <commit>, including post-release documentation
+corrections`), and it names the release only while nothing in between
+changed how the product behaves. Every page's footer gives the full commit,
+so a claim on this site can be tied to a specific state of the product
+later.
 
 ## What is not here
 

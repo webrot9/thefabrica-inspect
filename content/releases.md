@@ -1,17 +1,17 @@
 ---
 title: "Recent releases"
 description: "What counts as a release, and the notes for the two most recent."
-fabrica_documentation_source: "1ee1bc9cb6619c19f57766731e7884b37f515dc9"
-fabrica_product_version: "thefabrica-v0.1.2"
+fabrica_documentation_source: "0e9cd5113258a57837dd7b6ac323e5fa6f71c586"
+fabrica_product_version: "thefabrica-v0.1.3"
 ---
 
 <!-- GENERATED FILE — DO NOT EDIT.
-     Extracted from The Fabrica v0.1.2.
+     Extracted from The Fabrica v0.1.3.
      Edits belong in the product documentation, not here. -->
 
 # Recent releases
 
-> Applies to **The Fabrica v0.1.2**. Documentation source: `1ee1bc9cb661`, including post-release documentation corrections.
+> Applies to **The Fabrica v0.1.3**.
 
 **What is published here.** The Fabrica's own changelog records every
 release; this page carries the detailed notes for **v0.1.2** and **v0.1.1**.
@@ -62,6 +62,68 @@ No release cadence is promised. Releases happen when there is something
 worth tagging.
 
 ---
+
+## [0.1.3] — 2026-12-03
+
+A coding agent now loads task-specific instructions for the five places
+an obvious implementation goes wrong — new resources, credits, billing,
+personal data and upstream updates — and the metered-task example it
+would copy no longer races its own charge. Two correctness fixes to the
+billing and credit paths ship with it.
+
+### Added
+
+- **Task skills for coding agents.** Five Agent Skills under
+  `.agents/skills/` (Codex, Cursor and other readers), with an
+  identical copy under `.claude/skills/` for Claude Code:
+  `fabrica-add-resource`, `fabrica-metered-job`,
+  `fabrica-billing-change`, `fabrica-personal-data` and
+  `fabrica-upstream-update`. Each loads when its task matches and
+  routes the agent to the governing recipe, the rules an obvious
+  implementation breaks, and that task's definition of done.
+  `CLAUDE.md`, `AGENTS.md`, the Cursor rule and
+  `docs/working-with-ai-agents.md` name them;
+  `backend/tests/test_agent_skills.py` fails if the two copies differ,
+  a frontmatter field would not load, or a cited path is gone. Factory
+  skills are prefixed `fabrica-`, so a skill you write under any other
+  name has no upstream counterpart.
+
+### Fixed
+
+- **The metered-task example dispatched before its deduct was
+  committed.** `backend/src/workers/tasks/_domain/README.md` showed
+  `deduct_credits(...)` followed directly by `.delay(...)`. The request
+  session commits only when the handler returns, so a fast worker could
+  start first, find no deduct, record no lifecycle, and the reconciler
+  would refund work that had already run. The example now commits the
+  deduct before dispatching, refunds in the request when dispatch fails,
+  mints a fresh `job_id` per chargeable attempt, and closes the job with
+  `record_task_completed` or `refund_deduct_for_failed_job`. No factory
+  code path had the defect; code copied from the old example does.
+
+- **A Paddle account that also sells other products no longer leaks
+  their events into this one.** Paddle sends every event to every
+  notification destination, and a customer (with their email) is shared
+  across all products sold from one account. A subscription or
+  transaction for another product's price used to fail the webhook
+  (unknown price, retried for days); an approved refund of another
+  product could downgrade and cancel a paying customer here, matched by
+  the shared customer id or email. The webhook now skips priced events
+  whose prices are not ours and whose subscription we don't track, and a
+  refund only acts on a subscription we track. Our own subscriptions keep
+  failing loudly if their price stops matching the configuration.
+- **A credit expiry can no longer overdraw an account that is spending at
+  the same moment.** `expire_credits` burns `min(amount, balance)` and
+  promised never to go negative, but read the balance without the
+  owner-row lock `deduct_credits` takes: a spend inserted and not yet
+  committed was invisible to it, and the account settled below zero
+  (10 credits, a spend of 7 in flight, an expiry of 10 → −7). It now takes
+  the lock. The pause, refund and downgrade paths, which compute "the
+  excess over the free allowance" before burning it, read the balance
+  with the new `get_balance(..., for_update=True)`, so the excess is still
+  the excess when it is burned. Until now those paths mostly held the lock
+  anyway, through the `current_tier` update that precedes the read; the
+  guarantee no longer depends on that ordering.
 
 ## [0.1.2] — 2026-09-09
 
@@ -186,8 +248,8 @@ old names has no effect — Clerk 7 does not read them.
 
 ---
 
-**Provenance.** Documentation source: `1ee1bc9cb6619c19f57766731e7884b37f515dc9` (`main`).
+**Provenance.** Documentation source: `0e9cd5113258a57837dd7b6ac323e5fa6f71c586`.
 
 Extracted from `CHANGELOG.md`.
 
-That commit is later than the release these pages describe: it carries documentation corrections made after `thefabrica-v0.1.2` went out. Nothing that changes how the product behaves landed between the two, which is what makes naming that version honest.
+That commit is the release `thefabrica-v0.1.3` itself.
