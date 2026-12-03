@@ -1,7 +1,7 @@
 # The Fabrica — public documentation
 
 This repository is the source of **the engineering documentation for
-[The Fabrica](https://www.thefabrica.dev/)**, a commercial FastAPI +
+[The Fabrica](https://www.thefabrica.dev/?utm_source=github&utm_medium=readme&utm_campaign=inspect)**, a commercial FastAPI +
 Next.js SaaS foundation. It is also the site that serves it, at
 <https://docs.thefabrica.dev>.
 
@@ -9,6 +9,11 @@ It exists to answer one question before anyone spends anything:
 
 > Is this engineered well enough that I would trust it as the foundation
 > of my product?
+
+If you build with a coding agent, start with
+[`content/agents/`](content/agents/): what Claude Code, Codex and Cursor read
+when they open the product, including the five task skills added in 0.1.3
+for credits, billing, personal data, new resources and upstream updates.
 
 ## Most of this repository is generated
 
@@ -67,4 +72,4 @@ makes no authenticated request.
 
 ---
 
-**The Fabrica** — <https://www.thefabrica.dev/>
+**The Fabrica** — [thefabrica.dev](https://www.thefabrica.dev/?utm_source=github&utm_medium=readme&utm_campaign=inspect)
